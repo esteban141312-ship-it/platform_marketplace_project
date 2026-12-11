@@ -9,6 +9,10 @@ class RolesSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('roles')->insert([['nombre'=>'administrador'],['nombre'=>'vendedor'],['nombre'=>'cliente']]);
+        DB::table('roles')->insertOrIgnore([
+            ['nombre' => 'administrador'],
+            ['nombre' => 'vendedor'],
+            ['nombre' => 'cliente'],
+        ]);
     }
 }
