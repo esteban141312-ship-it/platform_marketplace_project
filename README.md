@@ -1,5 +1,11 @@
 # Platform Marketplace Project
 
+## API de perfil y autenticación
+
+El endpoint `GET /api/profile` requiere el encabezado `Authorization: Bearer <token>` y devuelve `id`, `nombre`, `correo` y `rol` del usuario autenticado. No incluye la contraseña.
+
+El middleware valida tokens JWT firmados con HS256 usando la clave `APP_KEY` de Laravel (si está codificada con el prefijo `base64:`, se utiliza su valor decodificado). El token debe incluir el identificador de usuario en `sub` y una fecha de expiración Unix en `exp`. Los tokens ausentes, inválidos o expirados, así como los de usuarios inactivos, reciben `401 Unauthorized`.
+
 ## 1. Descripción del proyecto
 
 El presente repositorio contiene el desarrollo del proyecto **Platform Marketplace**, realizado de manera colaborativa mediante Git y GitHub para gestionar el código fuente, organizar las tareas y mantener un control de versiones adecuado.
