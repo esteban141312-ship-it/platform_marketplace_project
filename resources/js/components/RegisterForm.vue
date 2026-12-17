@@ -22,6 +22,15 @@ const registered = ref(false);
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const BASE_INPUT_CLASS =
+    'w-full rounded-md border bg-white px-3 py-2.5 text-sm text-[#1b1b18] outline-none transition-colors duration-150 focus:ring-2 focus:ring-[#1b1b18]/15 dark:bg-[#161615] dark:text-[#EDEDEC] dark:focus:ring-[#EDEDEC]/15';
+
+function borderClass(hasError: boolean) {
+    return hasError
+        ? 'border-red-500 dark:border-red-500'
+        : 'border-[#e3e3e0] focus:border-[#1b1b18] dark:border-[#3E3E3A] dark:focus:border-[#EDEDEC]';
+}
+
 function validate(): boolean {
     errors.name = undefined;
     errors.email = undefined;
@@ -77,12 +86,13 @@ function handleSubmit() {
                 v-model="form.name"
                 type="text"
                 autocomplete="name"
-                class="w-full rounded-md border border-[#e3e3e0] bg-white px-3 py-2 text-sm text-[#1b1b18] outline-none focus:border-[#1b1b18] dark:border-[#3E3E3A] dark:bg-[#161615] dark:text-[#EDEDEC] dark:focus:border-[#EDEDEC]"
+                :class="[BASE_INPUT_CLASS, borderClass(Boolean(errors.name))]"
                 :aria-invalid="Boolean(errors.name)"
-                :class="errors.name && 'border-red-500 dark:border-red-500'"
+                :aria-describedby="errors.name ? 'name-error' : undefined"
             />
             <p
                 v-if="errors.name"
+                id="name-error"
                 class="text-sm text-red-600 dark:text-red-400"
             >
                 {{ errors.name }}
@@ -100,12 +110,13 @@ function handleSubmit() {
                 v-model="form.email"
                 type="email"
                 autocomplete="email"
-                class="w-full rounded-md border border-[#e3e3e0] bg-white px-3 py-2 text-sm text-[#1b1b18] outline-none focus:border-[#1b1b18] dark:border-[#3E3E3A] dark:bg-[#161615] dark:text-[#EDEDEC] dark:focus:border-[#EDEDEC]"
+                :class="[BASE_INPUT_CLASS, borderClass(Boolean(errors.email))]"
                 :aria-invalid="Boolean(errors.email)"
-                :class="errors.email && 'border-red-500 dark:border-red-500'"
+                :aria-describedby="errors.email ? 'email-error' : undefined"
             />
             <p
                 v-if="errors.email"
+                id="email-error"
                 class="text-sm text-red-600 dark:text-red-400"
             >
                 {{ errors.email }}
@@ -123,12 +134,18 @@ function handleSubmit() {
                 v-model="form.password"
                 type="password"
                 autocomplete="new-password"
-                class="w-full rounded-md border border-[#e3e3e0] bg-white px-3 py-2 text-sm text-[#1b1b18] outline-none focus:border-[#1b1b18] dark:border-[#3E3E3A] dark:bg-[#161615] dark:text-[#EDEDEC] dark:focus:border-[#EDEDEC]"
+                :class="[
+                    BASE_INPUT_CLASS,
+                    borderClass(Boolean(errors.password)),
+                ]"
                 :aria-invalid="Boolean(errors.password)"
-                :class="errors.password && 'border-red-500 dark:border-red-500'"
+                :aria-describedby="
+                    errors.password ? 'password-error' : undefined
+                "
             />
             <p
                 v-if="errors.password"
+                id="password-error"
                 class="text-sm text-red-600 dark:text-red-400"
             >
                 {{ errors.password }}
@@ -146,15 +163,20 @@ function handleSubmit() {
                 v-model="form.passwordConfirmation"
                 type="password"
                 autocomplete="new-password"
-                class="w-full rounded-md border border-[#e3e3e0] bg-white px-3 py-2 text-sm text-[#1b1b18] outline-none focus:border-[#1b1b18] dark:border-[#3E3E3A] dark:bg-[#161615] dark:text-[#EDEDEC] dark:focus:border-[#EDEDEC]"
+                :class="[
+                    BASE_INPUT_CLASS,
+                    borderClass(Boolean(errors.passwordConfirmation)),
+                ]"
                 :aria-invalid="Boolean(errors.passwordConfirmation)"
-                :class="
-                    errors.passwordConfirmation &&
-                    'border-red-500 dark:border-red-500'
+                :aria-describedby="
+                    errors.passwordConfirmation
+                        ? 'password-confirmation-error'
+                        : undefined
                 "
             />
             <p
                 v-if="errors.passwordConfirmation"
+                id="password-confirmation-error"
                 class="text-sm text-red-600 dark:text-red-400"
             >
                 {{ errors.passwordConfirmation }}
@@ -170,7 +192,7 @@ function handleSubmit() {
 
         <button
             type="submit"
-            class="w-full rounded-md border border-black bg-[#1b1b18] px-5 py-2 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
+            class="w-full rounded-md border border-black bg-[#1b1b18] px-5 py-2.5 text-sm leading-normal text-white transition-colors duration-150 hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
         >
             Registrarse
         </button>
