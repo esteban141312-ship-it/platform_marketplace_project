@@ -93,7 +93,7 @@ Se recomienda utilizar nombres descriptivos que permitan identificar el tipo de 
 | `database/` | Modificaciones en la base de datos         | `database/modelo-usuarios`    |
 | `docs/`     | Actualización de la documentación          | `docs/instalacion`            |
 | `fix/`      | Corrección de errores                      | `fix/validacion-login`        |
-| `test/`     | Desarrollo de pruebas                      | `test/autenticacion`          |
+| `testing/`  | Desarrollo de pruebas                      | `testing/autenticacion`       |
 
 Los nombres de las ramas deben ser claros y representar la tarea correspondiente.
 
