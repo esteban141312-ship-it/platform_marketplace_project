@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Middleware\AuthenticateApiToken;
 use App\Models\Usuario;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 
 function apiTokenFor(array $claims): string
 {
@@ -75,4 +77,34 @@ test('rechaza solicitudes sin token, con token inválido o expirado', function (
     $this->withToken($expiredToken)
         ->getJson('/api/profile')
         ->assertUnauthorized();
+});
+
+test('limita el acceso a rutas por rol y exige autenticación', function () {
+    Route::get('/api/admin-only', fn () => response()->json(['ok' => true]))
+        ->middleware([AuthenticateApiToken::class, 'role:administrador']);
+
+    $token = apiTokenFor([
+        'sub' => $this->usuario->id_usuarios,
+        'exp' => now()->addHour()->timestamp,
+    ]);
+
+    $this->getJson('/api/admin-only')
+        ->assertUnauthorized();
+
+    $this->withToken($token)
+        ->getJson('/api/admin-only')
+        ->assertForbidden();
+
+    DB::table('roles')->where('id_roles', $this->rolId)->update(['nombre' => 'administrador']);
+
+    $this->withToken($token)
+        ->getJson('/api/admin-only')
+        ->assertOk()
+        ->assertExactJson(['ok' => true]);
+
+    DB::table('roles')->where('id_roles', $this->rolId)->update(['estado' => false]);
+
+    $this->withToken($token)
+        ->getJson('/api/admin-only')
+        ->assertForbidden();
 });
