@@ -1,20 +1,21 @@
 <script setup lang="ts">
+import { useForm } from '@inertiajs/vue3';
 import { reactive, ref } from 'vue';
 
 type FormState = {
-    name: string;
-    email: string;
-    password: string;
-    passwordConfirmation: string;
+    nombre: string;
+    correo: string;
+    contrasena: string;
+    contrasena_confirmation: string;
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
-const form = reactive<FormState>({
-    name: '',
-    email: '',
-    password: '',
-    passwordConfirmation: '',
+const form = useForm<FormState>({
+    nombre: '',
+    correo: '',
+    contrasena: '',
+    contrasena_confirmation: '',
 });
 
 const errors = reactive<FormErrors>({});
@@ -32,29 +33,34 @@ function borderClass(hasError: boolean) {
 }
 
 function validate(): boolean {
-    errors.name = undefined;
-    errors.email = undefined;
-    errors.password = undefined;
-    errors.passwordConfirmation = undefined;
+    errors.nombre = undefined;
+    errors.correo = undefined;
+    errors.contrasena = undefined;
+    errors.contrasena_confirmation = undefined;
 
-    if (!form.name.trim()) {
-        errors.name = 'El nombre es obligatorio.';
+    if (!form.nombre.trim()) {
+        errors.nombre = 'El nombre es obligatorio.';
     }
 
-    if (!form.email.trim()) {
-        errors.email = 'El correo electrónico es obligatorio.';
-    } else if (!EMAIL_PATTERN.test(form.email.trim())) {
-        errors.email = 'Ingresa un correo electrónico válido.';
+    if (!form.correo.trim()) {
+        errors.correo = 'El correo electrónico es obligatorio.';
+    } else if (!EMAIL_PATTERN.test(form.correo.trim())) {
+        errors.correo = 'Ingresa un correo electrónico válido.';
     }
 
-    if (!form.password) {
-        errors.password = 'La contraseña es obligatoria.';
+    if (!form.contrasena) {
+        errors.contrasena = 'La contraseña es obligatoria.';
+    } else if (form.contrasena.length < 8) {
+        errors.contrasena = 'La contraseña debe tener al menos 8 caracteres.';
     }
 
-    if (!form.passwordConfirmation) {
-        errors.passwordConfirmation = 'Debes confirmar la contraseña.';
-    } else if (form.password && form.password !== form.passwordConfirmation) {
-        errors.passwordConfirmation = 'Las contraseñas no coinciden.';
+    if (!form.contrasena_confirmation) {
+        errors.contrasena_confirmation = 'Debes confirmar la contraseña.';
+    } else if (
+        form.contrasena &&
+        form.contrasena !== form.contrasena_confirmation
+    ) {
+        errors.contrasena_confirmation = 'Las contraseñas no coinciden.';
     }
 
     return !Object.values(errors).some(Boolean);
@@ -62,10 +68,26 @@ function validate(): boolean {
 
 function handleSubmit() {
     registered.value = false;
+    form.clearErrors();
 
-    if (validate()) {
-        registered.value = true;
+    if (!validate()) {
+        // registered.value = true;
+        return;
     }
+
+    form.post('/registro', {
+        onSuccess: () => {
+            registered.value = true;
+            form.reset();
+        },
+        onError: (serverErrors) => {
+            errors.nombre = serverErrors.nombre;
+            errors.correo = serverErrors.correo;
+            errors.contrasena = serverErrors.contrasena;
+            errors.contrasena_confirmation =
+                serverErrors.contrasena_confirmation;
+        },
+    });
 }
 </script>
 
@@ -77,109 +99,109 @@ function handleSubmit() {
     >
         <div class="space-y-1.5">
             <label
-                for="name"
+                for="nombre"
                 class="block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]"
                 >Nombre</label
             >
             <input
-                id="name"
-                v-model="form.name"
+                id="nombre"
+                v-model="form.nombre"
                 type="text"
                 autocomplete="name"
-                :class="[BASE_INPUT_CLASS, borderClass(Boolean(errors.name))]"
-                :aria-invalid="Boolean(errors.name)"
-                :aria-describedby="errors.name ? 'name-error' : undefined"
+                :class="[BASE_INPUT_CLASS, borderClass(Boolean(errors.nombre))]"
+                :aria-invalid="Boolean(errors.nombre)"
+                :aria-describedby="errors.nombre ? 'nombre-error' : undefined"
             />
             <p
-                v-if="errors.name"
-                id="name-error"
+                v-if="errors.nombre"
+                id="nombre-error"
                 class="text-sm text-red-600 dark:text-red-400"
             >
-                {{ errors.name }}
+                {{ errors.nombre }}
             </p>
         </div>
 
         <div class="space-y-1.5">
             <label
-                for="email"
+                for="correo"
                 class="block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]"
                 >Correo electrónico</label
             >
             <input
-                id="email"
-                v-model="form.email"
+                id="correo"
+                v-model="form.correo"
                 type="email"
                 autocomplete="email"
-                :class="[BASE_INPUT_CLASS, borderClass(Boolean(errors.email))]"
-                :aria-invalid="Boolean(errors.email)"
-                :aria-describedby="errors.email ? 'email-error' : undefined"
+                :class="[BASE_INPUT_CLASS, borderClass(Boolean(errors.correo))]"
+                :aria-invalid="Boolean(errors.correo)"
+                :aria-describedby="errors.correo ? 'correo-error' : undefined"
             />
             <p
-                v-if="errors.email"
-                id="email-error"
+                v-if="errors.correo"
+                id="correo-error"
                 class="text-sm text-red-600 dark:text-red-400"
             >
-                {{ errors.email }}
+                {{ errors.correo }}
             </p>
         </div>
 
         <div class="space-y-1.5">
             <label
-                for="password"
+                for="contrasena"
                 class="block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]"
                 >Contraseña</label
             >
             <input
-                id="password"
-                v-model="form.password"
+                id="contrasena"
+                v-model="form.contrasena"
                 type="password"
                 autocomplete="new-password"
                 :class="[
                     BASE_INPUT_CLASS,
-                    borderClass(Boolean(errors.password)),
+                    borderClass(Boolean(errors.contrasena)),
                 ]"
-                :aria-invalid="Boolean(errors.password)"
+                :aria-invalid="Boolean(errors.contrasena)"
                 :aria-describedby="
-                    errors.password ? 'password-error' : undefined
+                    errors.contrasena ? 'contrasena-error' : undefined
                 "
             />
             <p
-                v-if="errors.password"
-                id="password-error"
+                v-if="errors.contrasena"
+                id="contrasena-error"
                 class="text-sm text-red-600 dark:text-red-400"
             >
-                {{ errors.password }}
+                {{ errors.contrasena }}
             </p>
         </div>
 
         <div class="space-y-1.5">
             <label
-                for="password-confirmation"
+                for="contrasena_confirmation"
                 class="block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]"
                 >Confirmar contraseña</label
             >
             <input
-                id="password-confirmation"
-                v-model="form.passwordConfirmation"
+                id="contrasena_confirmation"
+                v-model="form.contrasena_confirmation"
                 type="password"
                 autocomplete="new-password"
                 :class="[
                     BASE_INPUT_CLASS,
-                    borderClass(Boolean(errors.passwordConfirmation)),
+                    borderClass(Boolean(errors.contrasena_confirmation)),
                 ]"
-                :aria-invalid="Boolean(errors.passwordConfirmation)"
+                :aria-invalid="Boolean(errors.contrasena_confirmation)"
                 :aria-describedby="
-                    errors.passwordConfirmation
-                        ? 'password-confirmation-error'
+                    errors.contrasena_confirmation
+                        ? 'contrasena_confirmation-error'
                         : undefined
                 "
             />
             <p
-                v-if="errors.passwordConfirmation"
-                id="password-confirmation-error"
+                v-if="errors.contrasena_confirmation"
+                id="contrasena_confirmation-error"
                 class="text-sm text-red-600 dark:text-red-400"
             >
-                {{ errors.passwordConfirmation }}
+                {{ errors.contrasena_confirmation }}
             </p>
         </div>
 
@@ -187,14 +209,15 @@ function handleSubmit() {
             v-if="registered"
             class="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700 dark:bg-green-950 dark:text-green-400"
         >
-            Formulario válido. (Aún no se envía a ningún servidor.)
+            La cuenta se creó correctamente.
         </p>
 
         <button
             type="submit"
+            :disabled="form.processing"
             class="w-full rounded-md border border-black bg-[#1b1b18] px-5 py-2.5 text-sm leading-normal text-white transition-colors duration-150 hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
         >
-            Registrarse
+            {{ form.processing ? 'Registrando...' : 'Registrarse' }}
         </button>
     </form>
 </template>
