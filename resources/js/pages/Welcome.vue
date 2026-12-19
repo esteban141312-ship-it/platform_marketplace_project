@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
+import PrimeVueTest from '@/components/PrimeVueTest.vue';
+
 </script>
 
 <template>
@@ -409,5 +411,6 @@ import { Head } from '@inertiajs/vue3';
                 </div>
             </main>
         </div>
+        <PrimeVueTest />
     </div>
 </template>

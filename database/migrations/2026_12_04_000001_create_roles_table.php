@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('roles')) {
+            return;
+        }
+
         Schema::create('roles', function (Blueprint $table) {
             $table->id('id_roles');
             $table->string('nombre', 30)->unique();
@@ -17,6 +21,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('roles');
+        // The 2026_11_27 migration owns this table.
     }
 };
