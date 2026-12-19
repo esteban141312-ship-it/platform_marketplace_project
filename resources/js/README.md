@@ -1,5 +1,13 @@
 # Estructura del Frontend - ShopNet
 
+## Tabla de contenido
+
+1. [Objetivo](#1-objetivo)
+2. [Estructura de carpetas](#2-estructura-de-carpetas)
+   - [Descripción de los directorios](#descripción-de-los-directorios)
+3. [Convenciones de nomenclatura](#3-convenciones-de-nomenclatura)
+4. [Organización y buenas prácticas](#4-organización-y-buenas-prácticas)
+
 ## 1. Objetivo
 
 Este directorio contiene los archivos y recursos necesarios para el desarrollo del frontend de ShopNet S.A.S.
@@ -27,12 +35,12 @@ resources/js/
 
 | Directorio | Descripción |
 |---|---|
-| `components/` | Almacena componentes reutilizables de la interfaz, como botones, formularios, tarjetas y otros elementos visuales. |
+| `components/` | Almacena componentes reutilizables de la interfaz, como botones, formularios y tarjetas. |
 | `composables/` | Contiene funciones reutilizables que encapsulan lógica de Vue mediante Composition API. |
 | `layouts/` | Organiza las estructuras generales de las páginas, como encabezados, menús de navegación y barras laterales. |
-| `lib/` | Contiene utilidades, configuraciones y funciones auxiliares utilizadas en diferentes partes de la aplicación. |
+| `lib/` | Contiene utilidades, configuraciones y funciones auxiliares. |
 | `pages/` | Almacena las páginas o vistas principales de la aplicación. |
-| `stores/` | Gestiona los estados globales de la aplicación mediante Pinia, cuando corresponda. |
+| `stores/` | Gestiona los estados globales mediante Pinia, cuando corresponda. |
 | `types/` | Contiene las definiciones de tipos e interfaces utilizadas en TypeScript. |
 
 ## 3. Convenciones de nomenclatura
