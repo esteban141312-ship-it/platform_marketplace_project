@@ -23,6 +23,8 @@ class Usuario extends Model
     {
         return [
             'contrasena' => 'hashed',
+            'estado' => 'boolean',
+            'fecha_ultimo_acceso' => 'datetime',
         ];
     }
 }
