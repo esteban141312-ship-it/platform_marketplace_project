@@ -21,7 +21,7 @@ SET @@SESSION.SQL_LOG_BIN= 0;
 -- GTID state at the beginning of the backup 
 --
 
-SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '573d6485-0a1e-11f1-ad43-705a0f89ce25:1-1145';
+SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '573d6485-0a1e-11f1-ad43-705a0f89ce25:1-1216';
 
 --
 -- Table structure for table `cache`
@@ -605,4 +605,4 @@ SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-18 19:04:52
+-- Dump completed on 2026-12-23 15:39:49
