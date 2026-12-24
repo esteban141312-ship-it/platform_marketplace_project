@@ -23,12 +23,14 @@ const registered = ref(false);
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const BASE_INPUT_CLASS =
-    'w-full rounded-md border bg-white px-3 py-2.5 text-sm text-[#1b1b18] outline-none transition-colors duration-150 focus:ring-2 focus:ring-[#1b1b18]/15 dark:bg-[#161615] dark:text-[#EDEDEC] dark:focus:ring-[#EDEDEC]/15';
+    'w-full min-h-11 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#172B3A] outline-none transition-colors duration-150 placeholder:text-[#5C646B]/70 focus:ring-2 focus:ring-[#E87524]/20 dark:bg-[#1f3242] dark:text-[#F5EDE4] dark:placeholder:text-[#F5EDE4]/50 dark:focus:ring-[#E87524]/30';
+
+const REQUIRED_MARK_CLASS = 'text-red-600 dark:text-red-400';
 
 function borderClass(hasError: boolean) {
     return hasError
         ? 'border-red-500 dark:border-red-500'
-        : 'border-[#e3e3e0] focus:border-[#1b1b18] dark:border-[#3E3E3A] dark:focus:border-[#EDEDEC]';
+        : 'border-[#e4d8c9] focus:border-[#E87524] dark:border-[#2c4255] dark:focus:border-[#E87524]';
 }
 
 function validate(): boolean {
@@ -78,14 +80,19 @@ function handleSubmit() {
         <div class="space-y-1.5">
             <label
                 for="name"
-                class="block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]"
-                >Nombre</label
+                class="block text-sm font-semibold text-[#172B3A] dark:text-[#F5EDE4]"
+                >Nombre
+                <span :class="REQUIRED_MARK_CLASS" aria-hidden="true"
+                    >*</span
+                ></label
             >
             <input
                 id="name"
                 v-model="form.name"
                 type="text"
                 autocomplete="name"
+                required
+                aria-required="true"
                 :class="[BASE_INPUT_CLASS, borderClass(Boolean(errors.name))]"
                 :aria-invalid="Boolean(errors.name)"
                 :aria-describedby="errors.name ? 'name-error' : undefined"
@@ -102,14 +109,19 @@ function handleSubmit() {
         <div class="space-y-1.5">
             <label
                 for="email"
-                class="block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]"
-                >Correo electrónico</label
+                class="block text-sm font-semibold text-[#172B3A] dark:text-[#F5EDE4]"
+                >Correo electrónico
+                <span :class="REQUIRED_MARK_CLASS" aria-hidden="true"
+                    >*</span
+                ></label
             >
             <input
                 id="email"
                 v-model="form.email"
                 type="email"
                 autocomplete="email"
+                required
+                aria-required="true"
                 :class="[BASE_INPUT_CLASS, borderClass(Boolean(errors.email))]"
                 :aria-invalid="Boolean(errors.email)"
                 :aria-describedby="errors.email ? 'email-error' : undefined"
@@ -126,14 +138,19 @@ function handleSubmit() {
         <div class="space-y-1.5">
             <label
                 for="password"
-                class="block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]"
-                >Contraseña</label
+                class="block text-sm font-semibold text-[#172B3A] dark:text-[#F5EDE4]"
+                >Contraseña
+                <span :class="REQUIRED_MARK_CLASS" aria-hidden="true"
+                    >*</span
+                ></label
             >
             <input
                 id="password"
                 v-model="form.password"
                 type="password"
                 autocomplete="new-password"
+                required
+                aria-required="true"
                 :class="[
                     BASE_INPUT_CLASS,
                     borderClass(Boolean(errors.password)),
@@ -155,14 +172,19 @@ function handleSubmit() {
         <div class="space-y-1.5">
             <label
                 for="password-confirmation"
-                class="block text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]"
-                >Confirmar contraseña</label
+                class="block text-sm font-semibold text-[#172B3A] dark:text-[#F5EDE4]"
+                >Confirmar contraseña
+                <span :class="REQUIRED_MARK_CLASS" aria-hidden="true"
+                    >*</span
+                ></label
             >
             <input
                 id="password-confirmation"
                 v-model="form.passwordConfirmation"
                 type="password"
                 autocomplete="new-password"
+                required
+                aria-required="true"
                 :class="[
                     BASE_INPUT_CLASS,
                     borderClass(Boolean(errors.passwordConfirmation)),
@@ -185,16 +207,17 @@ function handleSubmit() {
 
         <p
             v-if="registered"
-            class="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700 dark:bg-green-950 dark:text-green-400"
+            role="status"
+            class="rounded-xl border border-green-200 bg-green-50 px-3.5 py-2.5 text-sm text-green-700 dark:border-green-900 dark:bg-green-950 dark:text-green-400"
         >
             Formulario válido. (Aún no se envía a ningún servidor.)
         </p>
 
         <button
             type="submit"
-            class="w-full rounded-md border border-black bg-[#1b1b18] px-5 py-2.5 text-sm leading-normal text-white transition-colors duration-150 hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
+            class="min-h-11 w-full cursor-pointer rounded-xl bg-[#E87524] px-5 py-2.5 text-sm leading-normal font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#D2650F] focus-visible:ring-2 focus-visible:ring-[#E87524]/40 focus-visible:ring-offset-2 focus-visible:outline-none dark:hover:bg-[#D2650F] dark:focus-visible:ring-[#E87524]/50"
         >
-            Registrarse
+            Crear cuenta →
         </button>
     </form>
 </template>
